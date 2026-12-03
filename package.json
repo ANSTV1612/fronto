@@ -1,0 +1,14 @@
+{
+  "name": "fronto",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["packages/*", "server", "apps/*"],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:mobile": "npm run start -w mobile",
+    "build:server": "npm run build -w server",
+    "test": "npm run test -w @fronto/shared && npm run test -w server",
+    "typecheck": "npm run typecheck -w @fronto/shared && npm run typecheck -w server && npm run typecheck -w mobile",
+    "bots": "npm run bots -w server --"
+  }
+}
