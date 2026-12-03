@@ -1,30 +1,32 @@
-# Smoke test : lancement, onboarding, création d'un salon.
+# Smoke test : lancement, tutoriel, pseudo, création d'un salon sur le serveur réel.
 appId: app.fronto.game
 ---
 - launchApp:
     clearState: true
-- assertVisible:
-    text: ".*FRONTO.*|.*Suivant.*|.*Commencer.*"
-- repeat:
-    times: 4
-    commands:
-      - runFlow:
-          when:
-            visible: "Suivant"
-          commands:
-            - tapOn: "Suivant"
-- runFlow:
-    when:
-      visible: "C'est parti.*"
-    commands:
-      - tapOn: "C'est parti.*"
-- tapOn:
-    id: "Ton pseudo"
-    optional: true
-- inputText: "Bot"
-- hideKeyboard
-- tapOn: "Créer un salon"
 - extendedWaitUntil:
-    visible: ".*Code.*|.*CODE.*|.*Joueurs.*"
-    timeout: 60000
+    visible: "Passer"
+    timeout: 30000
+- tapOn: "Passer"
+- extendedWaitUntil:
+    visible: "Ex. : Camille"
+    timeout: 15000
+- tapOn: "Ex. : Camille"
+- inputText: "Robot"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Créer un salon"
+    direction: DOWN
+    timeout: 10000
+# Le bouton s'active une fois connecté au serveur (réveil Render possible : ~50 s).
+- repeat:
+    while:
+      notVisible: "Code du salon"
+    times: 20
+    commands:
+      - tapOn:
+          text: "Créer un salon"
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 5000
+- assertVisible: "Code du salon"
 - takeScreenshot: lobby
