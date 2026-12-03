@@ -8,13 +8,16 @@ appId: app.fronto.game
     timeout: 30000
 - tapOn: "Passer"
 - extendedWaitUntil:
-    visible: "Ex. : Camille"
+    visible:
+      id: "nickname-input"
     timeout: 15000
-- tapOn: "Ex. : Camille"
+- tapOn:
+    id: "nickname-input"
 - inputText: "Robot"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Créer un salon"
+    element:
+      id: "create-room"
     direction: DOWN
     timeout: 10000
 # Le bouton s'active une fois connecté au serveur (réveil Render possible : ~50 s).
@@ -24,7 +27,7 @@ appId: app.fronto.game
     times: 20
     commands:
       - tapOn:
-          text: "Créer un salon"
+          id: "create-room"
           optional: true
       - waitForAnimationToEnd:
           timeout: 5000

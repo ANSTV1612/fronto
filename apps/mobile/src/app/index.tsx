@@ -64,6 +64,7 @@ export default function Home() {
               Ton pseudo
             </Txt>
             <TextInput
+              testID="nickname-input"
               accessibilityLabel="Ton pseudo"
               value={name}
               onChangeText={setName}
@@ -88,6 +89,7 @@ export default function Home() {
           <Animated.View entering={FadeIn.delay(300)} style={{ gap: space.md, marginTop: space.xxl }}>
             <Button
               big
+              testID="create-room"
               title="Créer un salon"
               icon="✨"
               disabled={!valid || conn !== 'connected'}

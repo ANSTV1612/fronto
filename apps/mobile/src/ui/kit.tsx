@@ -32,6 +32,7 @@ export function Button({
   big,
   color,
   accessibilityHint,
+  testID,
 }: {
   title: string;
   onPress?: () => void;
@@ -43,6 +44,7 @@ export function Button({
   big?: boolean;
   color?: string;
   accessibilityHint?: string;
+  testID?: string;
 }) {
   const s = useSharedValue(1);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
@@ -55,6 +57,7 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={title}
       accessibilityHint={accessibilityHint}
+      testID={testID}
       accessibilityState={{ disabled: !!off }}
       disabled={off}
       onPressIn={() => (s.value = withSpring(0.95, motion.spring))}
