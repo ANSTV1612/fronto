@@ -49,13 +49,9 @@ garder la même clé.
 **Ne commitez jamais le keystore.** En CI, il passe par les secrets GitHub `ANDROID_KEYSTORE_BASE64`,
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` et `ANDROID_KEY_PASSWORD`. Définissez aussi la variable de dépôt `FRONTO_SERVER_URL`.
 
-Pour publier une version :
-
-```bash
-git tag v1.0.0 && git push origin v1.0.0
-```
-
-Le workflow *Android APK* construit l'APK, le teste sur émulateur et l'attache à la Release.
+Chaque push sur `main` qui touche l'app construit l'APK, que l'on trouve dans les artefacts du workflow *Android APK*.
+Pour publier une version : sur GitHub, allez dans **Releases → Draft a new release**, choisissez le tag `v1.0.0`, puis **Publish**.
+Le workflow construit alors l'APK, le teste sur émulateur et l'attache automatiquement à la Release.
 
 ## 3. Installer l'APK
 

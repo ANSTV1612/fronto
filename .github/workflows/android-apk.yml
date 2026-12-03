@@ -1,7 +1,10 @@
 name: Android APK
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['apps/mobile/**', 'packages/shared/**', '.github/workflows/android-apk.yml']
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       server_url:
@@ -43,9 +46,10 @@ jobs:
           name: fronto-apk
           path: apps/mobile/dist/*.apk
       - name: Release GitHub
-        if: startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.release.tag_name }}
           files: apps/mobile/dist/*.apk
   emulator-smoke:
     needs: apk
