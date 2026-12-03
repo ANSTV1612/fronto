@@ -1,6 +1,7 @@
 /** Client Socket.IO minimal (tests d'intégration + bots). */
 import type { Ack, C2SEvent, C2SInput, HapticCue, RoomPublic } from '@fronto/shared';
 import { randomUUID } from 'node:crypto';
+import { HttpsProxyAgent } from 'https-proxy-agent';
 import { io, type Socket } from 'socket.io-client';
 
 export class GameClient {
@@ -17,7 +18,12 @@ export class GameClient {
     readonly url: string,
     readonly deviceId: string = randomUUID(),
   ) {
-    this.socket = io(url, { transports: ['websocket'], reconnection: false, forceNew: true });
+    // FRONTO_TRANSPORTS=polling : utile derrière un proxy qui ne relaie pas les WebSockets.
+    const transports = (process.env.FRONTO_TRANSPORTS ?? 'websocket').split(',') as ('websocket' | 'polling')[];
+    // Derrière un proxy HTTPS (CI, réseau d'entreprise) : agent explicite, socket.io-client ne lit pas HTTPS_PROXY.
+    const proxy = url.startsWith('https:') ? process.env.HTTPS_PROXY ?? process.env.https_proxy : undefined;
+    const agent = proxy ? new HttpsProxyAgent(proxy) : undefined;
+    this.socket = io(url, { transports, reconnection: false, forceNew: true, ...(agent ? { agent: agent as never } : {}) });
     this.socket.on('room:snapshot', ({ room }: { room: RoomPublic }) => {
       if (this.room && room.stateVersion < this.room.stateVersion && room.code === this.room.code) return;
       this.room = room;

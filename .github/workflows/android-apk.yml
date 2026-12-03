@@ -13,7 +13,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      EXPO_PUBLIC_SERVER_URL: ${{ inputs.server_url || vars.FRONTO_SERVER_URL }}
+      EXPO_PUBLIC_SERVER_URL: ${{ inputs.server_url || vars.FRONTO_SERVER_URL || 'https://fronto-server.onrender.com' }}
       FRONTO_VERSION_CODE: ${{ github.run_number }}
       HAS_KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
