@@ -945,9 +945,11 @@ export class Room {
 
   // ───────────────────────────── vues ─────────────────────────────
 
-  private roundPublic(r: Round, forTotem: boolean, live: boolean): RoundPublic {
+  private roundPublic(r: Round, forTotem: boolean, live: boolean, forPlayerId?: PlayerId): RoundPublic {
     const g = this.game!;
-    const showWord = live && !r.closed && (g.phase === 'PLAYING' || g.phase === 'COUNTDOWN') && (forTotem || this.settings.showWordOnCompanions);
+    // Le téléphone personnel du devineur ne reçoit jamais le mot (anti-triche).
+    const companionAllowed = this.settings.showWordOnCompanions && forPlayerId !== r.guesserId;
+    const showWord = live && !r.closed && (g.phase === 'PLAYING' || g.phase === 'COUNTDOWN') && (forTotem || companionAllowed);
     return {
       id: r.id,
       index: r.index,
@@ -966,6 +968,7 @@ export class Room {
 
   toPublic(forDeviceId: DeviceId): RoomPublic {
     const forTotem = this.isTotem(forDeviceId);
+    const forPlayerId = this.playerByDevice(forDeviceId)?.id;
     const g = this.game;
     let game: GameStatePublic | null = null;
     if (g) {
@@ -980,7 +983,7 @@ export class Room {
         turnQueue: g.turnQueue,
         turnIndex: g.turnIndex,
         totalTurns: g.turnQueue.length,
-        currentRound: g.round ? this.roundPublic(g.round, forTotem, true) : null,
+        currentRound: g.round ? this.roundPublic(g.round, forTotem, true, forPlayerId) : null,
         history: g.history.map((r) => this.roundPublic(r, false, false)),
         scores: g.scores,
         handoff: g.handoff,

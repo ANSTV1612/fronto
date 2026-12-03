@@ -305,6 +305,21 @@ describe('robustness', () => {
     expect(late.ok).toBe(false);
   });
 
+  it("the guesser's own phone never receives the word; other companions do", async () => {
+    const { host, players } = await setupGame(3);
+    await playRound(host, ['CORRECT']);
+    await confirmHandoffFromTotem(host);
+    const r0 = await host.waitFor((r) => r.game?.phase === 'TURN_PREPARE' && !!r.game.currentRound);
+    await host.must('turn:ready', { roundId: r0.game!.currentRound!.id });
+    await host.waitFor((r) => r.game?.phase === 'PLAYING');
+    const b = await players[1]!.waitFor((r) => r.game?.phase === 'PLAYING');
+    const c = await players[2]!.waitFor((r) => r.game?.phase === 'PLAYING');
+    expect(b.game!.currentRound!.guesserId).toBe(players[1]!.playerId);
+    expect(b.game!.currentRound!.currentWord).toBeNull();
+    expect(c.game!.currentRound!.currentWord).toBeTruthy();
+    expect(host.room!.game!.currentRound!.currentWord).toBe(c.game!.currentRound!.currentWord);
+  });
+
   it('only the Totem device can answer', async () => {
     const { host, players } = await setupGame(2);
     const r0 = await host.waitFor((r) => r.game?.phase === 'TURN_PREPARE' && !!r.game.currentRound);
