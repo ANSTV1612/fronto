@@ -11,7 +11,7 @@ import {
 import * as Crypto from 'expo-crypto';
 import { io, type Socket } from 'socket.io-client';
 import { play } from '../audio';
-import { SERVER_URL } from '../config';
+import { getServerUrl } from '../config';
 import { haptic } from '../haptics';
 import { useApp, type PendingAnswer } from '../store/app';
 
@@ -30,10 +30,22 @@ export function getSocket() {
   return socket;
 }
 
+/** Ferme la connexion courante et se reconnecte (ex. après changement d'URL serveur). */
+export function reconnect() {
+  if (clockTimer) {
+    clearInterval(clockTimer);
+    clockTimer = null;
+  }
+  socket?.removeAllListeners();
+  socket?.disconnect();
+  socket = null;
+  return connect();
+}
+
 export function connect() {
   if (socket) return socket;
   useApp.setState({ conn: 'connecting' });
-  socket = io(SERVER_URL, {
+  socket = io(getServerUrl(), {
     transports: ['websocket'],
     reconnection: true,
     reconnectionDelay: 500,

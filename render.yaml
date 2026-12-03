@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fronto-server
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ROOM_TTL_MIN
+        value: "120"
+      - key: LOG_LEVEL
+        value: info

@@ -30,7 +30,14 @@ const config: ExpoConfig = {
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     permissions: ['android.permission.VIBRATE', 'android.permission.CAMERA'],
-    blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.SYSTEM_ALERT_WINDOW'],
+    blockedPermissions: [
+      'android.permission.RECORD_AUDIO',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.ACTIVITY_RECOGNITION',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
+    ],
     predictiveBackGestureEnabled: false,
     intentFilters: [
       {
@@ -42,7 +49,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     'expo-router',
-    ['expo-audio', { microphonePermission: false }],
+    ['expo-audio', { microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: false, enableBackgroundRecording: false }],
     'expo-font',
     [
       'expo-splash-screen',

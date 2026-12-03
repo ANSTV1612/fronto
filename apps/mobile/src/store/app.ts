@@ -23,6 +23,8 @@ export interface Prefs {
   tapZones: boolean;
   tilt: Partial<TiltConfig>;
   onboardingDone: boolean;
+  /** URL du serveur choisie dans les réglages (vide = URL intégrée au build). */
+  serverUrl?: string;
 }
 
 export interface Session {

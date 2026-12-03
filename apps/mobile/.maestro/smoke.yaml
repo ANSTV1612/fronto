@@ -1,0 +1,30 @@
+# Smoke test : lancement, onboarding, création d'un salon.
+appId: app.fronto.game
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    text: ".*FRONTO.*|.*Suivant.*|.*Commencer.*"
+- repeat:
+    times: 4
+    commands:
+      - runFlow:
+          when:
+            visible: "Suivant"
+          commands:
+            - tapOn: "Suivant"
+- runFlow:
+    when:
+      visible: "C'est parti.*"
+    commands:
+      - tapOn: "C'est parti.*"
+- tapOn:
+    id: "Ton pseudo"
+    optional: true
+- inputText: "Bot"
+- hideKeyboard
+- tapOn: "Créer un salon"
+- extendedWaitUntil:
+    visible: ".*Code.*|.*CODE.*|.*Joueurs.*"
+    timeout: 60000
+- takeScreenshot: lobby

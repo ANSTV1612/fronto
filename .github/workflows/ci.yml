@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:server
+      - name: Smoke test serveur + bots
+        run: |
+          PORT=3001 node server/dist/index.js &
+          for i in $(seq 1 20); do curl -sf localhost:3001/health && break; sleep 0.5; done
+          curl -sf localhost:3001/health
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f server/Dockerfile -t fronto-server .
+      - run: |
+          docker run -d -p 8080:8080 --name s fronto-server
+          for i in $(seq 1 30); do curl -sf localhost:8080/health && exit 0; sleep 1; done
+          docker logs s; exit 1
